@@ -13,16 +13,24 @@
 
 :root {
   --color-brown: #231003;
-  --color-green: #489F39;
-  --color-dark-green: #466D24;
-  --color-tan: #E1E2CC;
-  --color-pink: #E8558D;
+  --color-green: #489f39;
+  --color-dark-green: #466d24;
+  --color-tan: #e1e2cc;
+  --color-pink: #e8558d;
   --color-purple: #502057;
-  --color-purple2: #862E6B;
+  --color-purple2: #862e6b;
   --color-purple3: #905899;
-  --color-blue1: #3E3E89;
-  --color-blue2: #00467D;
-  --color-blue3: #006CC1;
-  --color-orange: #D06400;
-  --color-yellow: #F0D858;
+  --color-blue1: #3e3e89;
+  --color-blue2: #00467d;
+  --color-blue3: #006cc1;
+  --color-orange: #d06400;
+  --color-yellow: #f0d858;
+}
+
+body {
+  min-height: 100vh;
+  --paper-overlay: rgb(250 247 243 / 40%);
+  background:
+    linear-gradient(var(--paper-overlay), var(--paper-overlay)),
+    #faf7f3 url("./assets/paper2.jpg") center / cover no-repeat;
 }
