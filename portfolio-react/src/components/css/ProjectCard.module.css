@@ -39,6 +39,8 @@
 }
 
 .site {
+  display: inline-block;
+  margin-top: 0.5rem;
   padding: 0.0625rem 0.25rem;
   border: 1px solid var(--color-orange);
   background-color: color-mix(in srgb, var(--color-orange) 10%, transparent);
@@ -54,8 +56,6 @@
 }
 
 .year {
-  align-self: flex-start;
-  margin-inline-start: auto;
   padding: 0 0.25rem;
   border: 1px solid var(--color-purple3);
   background-color: color-mix(in srgb, var(--color-purple) 5%, transparent);

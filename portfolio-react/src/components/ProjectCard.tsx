@@ -21,15 +21,15 @@ export default function ProjectCard({
       <div className={styles.details}>
         <header className={styles.header}>
           <h3 className={styles.name}>{name}</h3>
-          <a className={styles.site} href={siteUrl} aria-label={`${name} site`}>
-            site <span aria-hidden="true">↗</span>
-          </a>
           <time className={styles.year} dateTime={String(year)}>
             {year}
           </time>
         </header>
         <p className={styles.title}>{title}</p>
         <p className={styles.description}>{description}</p>
+        <a className={styles.site} href={siteUrl} aria-label={`${name} site`}>
+          site <span aria-hidden="true">⟶</span>
+        </a>
       </div>
     </article>
   );
