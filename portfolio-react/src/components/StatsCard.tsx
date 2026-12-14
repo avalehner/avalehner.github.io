@@ -1,4 +1,4 @@
-import styles from "./css/Stats.module.css";
+import styles from "./css/StatsCard.module.css";
 
 export default function Stats() {
   return (
