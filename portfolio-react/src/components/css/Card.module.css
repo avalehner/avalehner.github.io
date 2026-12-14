@@ -11,7 +11,7 @@
   box-sizing: border-box;
   align-self: start;
   width: 100%;
-  aspect-ratio: var(--preview-ratio, 326 / 90);
+  aspect-ratio: var(--preview-ratio, 326 / 100);
   border: 1px solid #b6ae9c;
   background-color: #f5e9dd;
 }
