@@ -1,6 +1,7 @@
 import ProjectCard from "../components/ProjectCard";
 import Stats from "../components/StatsCard";
 import styles from "./css/HomePage.module.css";
+import layout from "./css/PageLayout.module.css";
 
 const placeholderProjects = [
   {
@@ -33,7 +34,7 @@ export default function HomePage() {
   return (
     <div className={styles.home}>
       <div className={styles.intro}>
-        <h1 className={styles.heading}>ava lehner</h1>
+        <h1 className={layout.heading}>ava lehner</h1>
         <p className={styles.description}>
           i’m a product engineer and creative developer building experiences at
           the intersection of music, design and technology.
@@ -53,7 +54,7 @@ export default function HomePage() {
         {/* <div className={styles.purple} /> */}
       </div>
       <section className={styles.posts} aria-labelledby="recent-posts">
-        <h2 id="recent-posts" className={styles.heading}>
+        <h2 id="recent-posts" className={layout.heading}>
           recent posts
         </h2>
         {placeholderProjects.map((project) => (
