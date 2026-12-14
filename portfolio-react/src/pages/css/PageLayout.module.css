@@ -9,7 +9,7 @@
   margin-right: auto;
 }
 
-@media (max-width: 42rem) {
+@media (max-width: 768px) {
   .page {
     flex-direction: column;
     align-items: center;

@@ -50,7 +50,7 @@ export default function HomePage() {
       </div>
       <div className={styles.rectangles} aria-hidden="true">
         <div className={styles.pink} />
-        <div className={styles.purple} />
+        {/* <div className={styles.purple} /> */}
       </div>
       <section className={styles.posts} aria-labelledby="recent-posts">
         <h2 id="recent-posts" className={styles.heading}>
