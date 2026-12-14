@@ -1,4 +1,18 @@
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("/LinLibertine_Rah.ttf") format("truetype");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Linux Libertine";
+  src: url("/LinLibertine_RIah.ttf") format("truetype");
+  font-style: italic;
+  font-display: swap;
+}
+
 :root {
+  --color-brown: #231003;
   --color-green: #489F39;
   --color-tan: #E1E2CC;
   --color-pink: #E8558D;

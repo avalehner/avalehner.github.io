@@ -1,0 +1,11 @@
+.home {
+  display: flex;
+  justify-content: flex-end;
+  margin: 1.5rem 1%;
+}
+
+@media (max-width: 42rem) {
+  .home {
+    justify-content: center;
+  }
+}

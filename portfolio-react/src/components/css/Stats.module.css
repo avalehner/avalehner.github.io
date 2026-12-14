@@ -1,0 +1,44 @@
+.stats {
+  box-sizing: border-box;
+  width: min(100%, 17rem);
+  min-height: 25.5rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid var(--color-orange);
+  background-color: color-mix(in srgb, var(--color-orange) 5%, transparent);
+  color: var(--color-brown);
+  font-family: "Linux Libertine", serif;
+  font-size: 1.125rem;
+  line-height: 1.55;
+}
+
+.stats h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-purple);
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.stats dl,
+.stats dd {
+  margin: 0;
+}
+
+.stats dl > div {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.3em;
+}
+
+.stats dt {
+  color: var(--color-orange);
+  font-style: italic;
+}
+
+.stats .updated {
+  flex-direction: column;
+  width: 80%;
+  margin-top: 1.125rem;
+  padding-top: 0.5rem;
+  border-top: 2px dotted var(--color-brown);
+}

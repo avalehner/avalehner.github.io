@@ -1,3 +1,9 @@
+import Stats from "../components/StatsCard";
+
 export default function BlogPage() {
-  return <h1>Blog</h1>;
+  return (
+    <div className={styles.home}>
+      <Stats />
+    </div>
+  );
 }

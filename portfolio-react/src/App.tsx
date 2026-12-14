@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import NavBar from "./components /NavBar";
+import NavBar from "./components/NavBar";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import BlogPage from "./pages/BlogPage";
