@@ -1,3 +1,6 @@
 .blog {
-  composes: page from "./PageLayout.module.css";
+  display: grid;
+  gap: 1.25rem;
+  width: 100%;
+  min-width: 0;
 }

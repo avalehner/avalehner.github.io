@@ -1,4 +1,5 @@
-import styles from "./css/ProjectCard.module.css";
+import styles from "./css/Card.module.css";
+import project from "./css/ProjectCard.module.css";
 
 type ProjectCardProps = {
   name: string;
@@ -25,9 +26,9 @@ export default function ProjectCard({
             {year}
           </time>
         </header>
-        <p className={styles.title}>{title}</p>
+        <p className={project.title}>{title}</p>
         <p className={styles.description}>{description}</p>
-        <a className={styles.site} href={siteUrl} aria-label={`${name} site`}>
+        <a className={styles.link} href={siteUrl} aria-label={`${name} site`}>
           site <span aria-hidden="true">⟶</span>
         </a>
       </div>

@@ -19,14 +19,11 @@ h2.heading {
 }
 
 .page {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  align-items: start;
+  gap: 1rem;
   margin: 1.5rem 1%;
-}
-
-.page > h1 {
-  margin-right: auto;
 }
 
 @media (max-width: 768px) {
@@ -39,7 +36,7 @@ h2.heading {
   }
 
   .page {
-    flex-direction: column;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
   }
 }
