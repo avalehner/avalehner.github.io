@@ -1,0 +1,17 @@
+.page {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  margin: 1.5rem 1%;
+}
+
+.page > h1 {
+  margin-right: auto;
+}
+
+@media (max-width: 42rem) {
+  .page {
+    flex-direction: column;
+    align-items: center;
+  }
+}

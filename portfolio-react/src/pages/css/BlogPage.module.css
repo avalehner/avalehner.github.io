@@ -1,0 +1,3 @@
+.blog {
+  composes: page from "./PageLayout.module.css";
+}
