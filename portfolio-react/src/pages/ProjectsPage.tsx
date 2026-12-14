@@ -1,10 +1,20 @@
+import ProjectCard from "../components/ProjectCard";
 import Stats from "../components/StatsCard";
+import { placeholderProjects } from "../data/placeholderProjects";
+import layout from "./css/PageLayout.module.css";
 import styles from "./css/ProjectsPage.module.css";
 
 export default function ProjectsPage() {
   return (
     <div className={styles.projects}>
-      <h1>Projects</h1>
+      <div>
+        <h1 className={layout.heading}>projects</h1>
+        <div className={styles.cards}>
+          {placeholderProjects.map((project) => (
+            <ProjectCard key={project.name} {...project} />
+          ))}
+        </div>
+      </div>
       <Stats />
     </div>
   );

@@ -1,3 +1,20 @@
 .projects {
-  composes: page from "./PageLayout.module.css";
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 17rem;
+  align-items: start;
+  gap: 1rem;
+  margin: 1.5rem 1%;
+}
+
+.cards {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 768px) {
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
 }
