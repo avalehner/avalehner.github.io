@@ -1,0 +1,105 @@
+.plant {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0.375rem;
+  vertical-align: top;
+}
+
+.numeral {
+  color: var(--color-brown);
+  font: italic 0.875rem/1 "Linux Libertine", serif;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: clip;
+  color: var(--color-brown);
+  font-family: "Linux Libertine", serif;
+  text-decoration: none;
+}
+
+/* Vertical percentage margins use the container width. Subtract each
+   PNG's transparent bottom margin, then overlap the artwork by 1rem. */
+.project img {
+  margin-bottom: calc(-1rem - var(--bottom-space, 0%));
+}
+
+.project img[src$="/Agave_americana00a.png"] {
+  --bottom-space: 25.31%;
+}
+
+.project img[src$="/Ferocactus_fordii_BlKakteen_Tafel_11-Photoroom.png"] {
+  --bottom-space: 4.82%;
+}
+
+.project img[src$="/Ferocactus_hamatacanthus_ssp_hamatacanthus_BlKakteen_Tafel_9-Photoroom.png"] {
+  --bottom-space: 10.75%;
+}
+
+.project img[src$="/Ferocactus_viridescens_BlKakteenT177-Photoroom.png"] {
+  --bottom-space: 1.81%;
+}
+
+.project img[src$="/Firefly.png"] {
+  --bottom-space: 9.24%;
+}
+
+.project img[src$="/Opuntia11_filtered-Photoroom.png"] {
+  --bottom-space: 2.5%;
+}
+
+.project img[src$="/Sclerocactus_uncinatus_ssp_crassihamatus_BlKakteen_Tafel_8-Photoroom.png"] {
+  --bottom-space: 12.48%;
+}
+
+.project img[src$="/The_Cactaceae_(Plate_XXII)_(7979559658).png"] {
+  --bottom-space: 16.25%;
+}
+
+.project img[src$="/The_Cactaceae_(Plate_XXV)_(6025953875).png"] {
+  --bottom-space: 8.23%;
+}
+
+.label {
+  --corner: 0.65rem;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  gap: 0.15rem;
+  box-sizing: border-box;
+  width: 13rem;
+  padding: 0.5rem 1rem;
+  background: var(--color-purple2);
+  clip-path: polygon(
+    var(--corner) 0, calc(100% - var(--corner)) 0,
+    100% var(--corner), 100% calc(100% - var(--corner)),
+    calc(100% - var(--corner)) 100%, var(--corner) 100%,
+    0 calc(100% - var(--corner)), 0 var(--corner)
+  );
+  text-align: center;
+  text-wrap: balance;
+}
+
+.label::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: #faf1e4;
+  clip-path: inherit;
+}
+
+.name {
+  color: var(--color-purple);
+  font-size: 1rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.description {
+  font-size: 0.875rem;
+  font-style: italic;
+  line-height: 1.1;
+}
