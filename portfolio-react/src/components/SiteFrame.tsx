@@ -71,10 +71,6 @@ export default function SiteFrame({ children }: SiteFrameProps) {
             <dd>brooklyn, ny</dd>
           </div>
           <div>
-            <dt>time:</dt>
-            <dd>{time}</dd>
-          </div>
-          <div>
             <dt>weather:</dt>
             <dd>{weather}</dd>
           </div>
@@ -85,12 +81,20 @@ export default function SiteFrame({ children }: SiteFrameProps) {
             </dd>
           </div>
           <div>
+            <dt>time:</dt>
+            <dd>{time}</dd>
+          </div>
+          <div>
             <dt>last updated:</dt>
             <dd>
               {lastUpdated ? (
-                <time dateTime={lastUpdated}>{formatDeployment(lastUpdated)}</time>
+                <time dateTime={lastUpdated}>
+                  {formatDeployment(lastUpdated)}
+                </time>
+              ) : lastUpdated === undefined ? (
+                "loading…"
               ) : (
-                lastUpdated === undefined ? "loading…" : "unavailable"
+                "unavailable"
               )}
             </dd>
           </div>

@@ -26,6 +26,7 @@
 }
 
 .footer {
+  text-transform: lowercase;
   padding-block: clamp(0.5rem, 2.5vh, 1.5rem);
 }
 
@@ -35,6 +36,7 @@
 }
 
 .footer dl {
+  font-style: italic;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
@@ -50,7 +52,6 @@
 .footer dt {
   color: var(--color-orange);
   font-weight: 700;
-  font-style: italic;
 }
 
 .footer small {
