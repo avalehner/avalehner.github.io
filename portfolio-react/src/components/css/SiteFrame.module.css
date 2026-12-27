@@ -60,3 +60,8 @@
 .footer a {
   color: inherit;
 }
+
+.footer dd:has(a) {
+  max-width: 24rem;
+  overflow-wrap: anywhere;
+}

@@ -1,3 +1,4 @@
+import Listening from "./Listening";
 import { useEffect, useState, type ReactNode } from "react";
 import { getBrooklynWeather } from "./brooklynWeather";
 import { formatDeployment, getLastDeployment } from "./pagesDeployment";
@@ -79,7 +80,9 @@ export default function SiteFrame({ children }: SiteFrameProps) {
           </div>
           <div>
             <dt>listening:</dt>
-            <dd>[insert song]</dd>
+            <dd>
+              <Listening />
+            </dd>
           </div>
           <div>
             <dt>last updated:</dt>
