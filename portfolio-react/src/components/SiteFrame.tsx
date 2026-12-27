@@ -1,12 +1,29 @@
-import type { ReactNode } from "react";
-import Stats from "./StatsCard";
+import { useEffect, useState, type ReactNode } from "react";
 import styles from "./css/SiteFrame.module.css";
 
 type SiteFrameProps = {
   children: ReactNode;
 };
 
+const brooklynClock = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/New_York",
+  hour: "numeric",
+  minute: "2-digit",
+  hour12: true,
+});
+
+function getBrooklynTime() {
+  return brooklynClock.format().toLowerCase().replace(/\s/g, "");
+}
+
 export default function SiteFrame({ children }: SiteFrameProps) {
+  const [time, setTime] = useState(getBrooklynTime);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => setTime(getBrooklynTime()), 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
   return (
     <div className={styles.frame}>
       <header className={styles.header}>AVA LEHNER</header>
@@ -14,7 +31,30 @@ export default function SiteFrame({ children }: SiteFrameProps) {
         {children}
       </main>
       <footer className={styles.footer}>
-        <Stats />
+        <dl>
+          <div>
+            <dt>location:</dt>
+            <dd>brooklyn, ny</dd>
+          </div>
+          <div>
+            <dt>time:</dt>
+            <dd>{time}</dd>
+          </div>
+          <div>
+            <dt>weather:</dt>
+            <dd>sunny, 68F</dd>
+          </div>
+          <div>
+            <dt>listening:</dt>
+            <dd>[insert song]</dd>
+          </div>
+          <div>
+            <dt>last updated:</dt>
+            <dd>
+              <time dateTime="2026-11-24T14:04">11/24/26 2:04pm</time>
+            </dd>
+          </div>
+        </dl>
       </footer>
     </div>
   );
