@@ -1,8 +1,0 @@
-.preview {
-  --preview-ratio: 326 / 100;
-}
-
-.title {
-  box-sizing: border-box;
-  max-width: calc(100% - 4rem);
-}
