@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { getBrooklynWeather } from "./brooklynWeather";
 import styles from "./css/SiteFrame.module.css";
 
 type SiteFrameProps = {
@@ -18,6 +19,28 @@ function getBrooklynTime() {
 
 export default function SiteFrame({ children }: SiteFrameProps) {
   const [time, setTime] = useState(getBrooklynTime);
+  const [weather, setWeather] = useState("loading…");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const { signal } = controller;
+
+    async function refreshWeather() {
+      try {
+        const report = await getBrooklynWeather(signal);
+        if (!signal.aborted) setWeather(report);
+      } catch {
+        if (!signal.aborted) setWeather("unavailable");
+      }
+    }
+
+    void refreshWeather();
+    const interval = window.setInterval(refreshWeather, 15 * 60 * 1000);
+    return () => {
+      controller.abort();
+      window.clearInterval(interval);
+    };
+  }, []);
 
   useEffect(() => {
     const interval = window.setInterval(() => setTime(getBrooklynTime()), 1000);
@@ -42,7 +65,7 @@ export default function SiteFrame({ children }: SiteFrameProps) {
           </div>
           <div>
             <dt>weather:</dt>
-            <dd>sunny, 68F</dd>
+            <dd>{weather}</dd>
           </div>
           <div>
             <dt>listening:</dt>
