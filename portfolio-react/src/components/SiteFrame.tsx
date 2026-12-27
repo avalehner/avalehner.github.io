@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { getBrooklynWeather } from "./brooklynWeather";
+import { formatDeployment, getLastDeployment } from "./pagesDeployment";
 import styles from "./css/SiteFrame.module.css";
 
 type SiteFrameProps = {
@@ -20,6 +21,15 @@ function getBrooklynTime() {
 export default function SiteFrame({ children }: SiteFrameProps) {
   const [time, setTime] = useState(getBrooklynTime);
   const [weather, setWeather] = useState("loading…");
+  const [lastUpdated, setLastUpdated] = useState<string | null>();
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void getLastDeployment(controller.signal).then((timestamp) => {
+      if (!controller.signal.aborted) setLastUpdated(timestamp);
+    });
+    return () => controller.abort();
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -74,7 +84,11 @@ export default function SiteFrame({ children }: SiteFrameProps) {
           <div>
             <dt>last updated:</dt>
             <dd>
-              <time dateTime="2026-11-24T14:04">11/24/26 2:04pm</time>
+              {lastUpdated ? (
+                <time dateTime={lastUpdated}>{formatDeployment(lastUpdated)}</time>
+              ) : (
+                lastUpdated === undefined ? "loading…" : "unavailable"
+              )}
             </dd>
           </div>
         </dl>
