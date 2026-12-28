@@ -5,6 +5,7 @@ import { formatDeployment, getLastDeployment } from "./pagesDeployment";
 import styles from "./css/SiteFrame.module.css";
 
 type SiteFrameProps = {
+  activeHash: string;
   children: ReactNode;
 };
 
@@ -19,7 +20,7 @@ function getBrooklynTime() {
   return brooklynClock.format().toLowerCase().replace(/\s/g, "");
 }
 
-export default function SiteFrame({ children }: SiteFrameProps) {
+export default function SiteFrame({ activeHash, children }: SiteFrameProps) {
   const [time, setTime] = useState(getBrooklynTime);
   const [weather, setWeather] = useState("loading…");
   const [lastUpdated, setLastUpdated] = useState<string | null>();
@@ -60,7 +61,23 @@ export default function SiteFrame({ children }: SiteFrameProps) {
 
   return (
     <div className={styles.frame}>
-      <header className={styles.header}>AVA LEHNER</header>
+      <header className={styles.header}>
+        <nav aria-label="Main">
+          <a href="#/" aria-current={activeHash === "#/" ? "page" : undefined}>
+            home
+          </a>
+          <a href="#/projects" aria-current={activeHash === "#/projects" ? "page" : undefined}>
+            projects
+          </a>
+          <span>AVA LEHNER</span>
+          <a href="#/blog" aria-current={activeHash === "#/blog" ? "page" : undefined}>
+            blog
+          </a>
+          <a href="#/about" aria-current={activeHash === "#/about" ? "page" : undefined}>
+            about
+          </a>
+        </nav>
+      </header>
       <main className={styles.content} tabIndex={0}>
         {children}
       </main>

@@ -19,6 +19,37 @@
   text-align: center;
 }
 
+.header nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 6fr 1fr 1fr;
+  align-items: center;
+}
+
+.header a {
+  justify-self: center;
+  padding-block: 0.4em;
+  color: var(--color-brown);
+  font-size: 1.15rem;
+  font-style: italic;
+  text-decoration: none;
+}
+
+.header a[aria-current="page"] {
+  color: var(--color-orange);
+  font-weight: 700;
+}
+
+@media (max-width: 45rem) {
+  .header nav {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .header span {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
 .content {
   overflow: auto;
   border: 2px solid var(--color-purple2);
