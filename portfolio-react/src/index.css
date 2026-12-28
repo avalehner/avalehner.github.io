@@ -29,11 +29,13 @@
 
 body {
   min-height: 100vh;
-  --paper-overlay: rgb(250 247 243 / 40%);
+  --paper-overlay: rgba(250, 230, 203, 0.5);
   background:
     linear-gradient(var(--paper-overlay), var(--paper-overlay)),
-    #faf7f3 url("./assets/paper2.jpg");
-  background-size: auto, 1600px auto;
+    #faf7f3 url("./assets/paper1.jpg");
+  background-size:
+    auto,
+    1600px auto;
   background-position: top left;
   background-repeat: repeat;
   background-attachment: fixed;
