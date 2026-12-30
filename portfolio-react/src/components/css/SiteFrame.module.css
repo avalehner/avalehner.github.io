@@ -52,13 +52,16 @@
 
 .content {
   overflow: auto;
+}
+
+.content,
+.footer dl::before {
   border: 2px solid var(--color-purple2);
-  /* background-color: color-mix(in srgb, var(--color-orange) 5%, transparent); */
 }
 
 .footer {
   text-transform: lowercase;
-  padding-block: clamp(0.5rem, 2.5vh, 1.5rem);
+  padding-block: clamp(0.5rem, 2.5vh - 0.5rem, 1rem);
 }
 
 .footer dl,
@@ -67,11 +70,23 @@
 }
 
 .footer dl {
+  position: relative;
+  padding: 0.5rem;
+  line-height: 1.2;
   font-style: italic;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-evenly;
   gap: 0.25rem 1rem;
+}
+
+.footer dl::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* Clip away the border for one line and reveal it at two or more. */
+  clip-path: inset(max(0px, 2lh + 1rem - 100%) 0);
 }
 
 .footer dl > div {
