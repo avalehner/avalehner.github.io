@@ -1,0 +1,13 @@
+.poster {
+  container-type: inline-size;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.75rem;
+}
+
+.poster[data-packed] > * {
+  position: absolute;
+}
