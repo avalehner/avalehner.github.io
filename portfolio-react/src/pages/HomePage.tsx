@@ -5,8 +5,8 @@ export default function HomePage() {
   return (
     <BotanicalLayout>
       <ProjectPlant
-        name="Creative Coding Posters"
-        description="placeholder"
+        name="Echotrace"
+        description="audio steganography for preserving memories"
         siteUrl="#"
         imageFile="Sclerocactus_uncinatus_ssp_crassihamatus_BlKakteen_Tafel_8-Photoroom.png"
         imageWidth={450}
@@ -14,8 +14,8 @@ export default function HomePage() {
         labelOffsetY={0}
       />
       <ProjectPlant
-        name="R3F Workshop"
-        description="a three.js workshop with Poimandres"
+        name="Tarolytics"
+        description="a tarot reading tracker and analytics tool"
         siteUrl="https://r3f.paris"
         imageFile="Ferocactus_hamatacanthus_ssp_hamatacanthus_BlKakteen_Tafel_9-Photoroom.png"
         imageWidth={400}
@@ -23,12 +23,12 @@ export default function HomePage() {
         labelOffsetY={0}
       />
       <ProjectPlant
-        name="Advocacy Tool"
-        description="placeholder"
+        name="R3F Workshop"
+        description="a three.js workshop with Poimandres"
         siteUrl="https://hitadvocacy.avalehner.com"
         imageFile="The_Cactaceae_(Plate_XXII)_(7979559658).png"
         imageWidth={380}
-        labelOffsetX={0}
+        labelOffsetX={-10}
         labelOffsetY={0}
       />
       <ProjectPlant
@@ -41,12 +41,12 @@ export default function HomePage() {
         labelOffsetY={0}
       />
       <ProjectPlant
-        name="Echotrace"
-        description="audio steganography for preserving memories"
+        name="Creative Coding Posters"
+        description="placeholder"
         siteUrl="https://echotrace.avalehner.com/"
         imageFile="Agave_americana00a.png"
         imageWidth={350}
-        labelOffsetX={0}
+        labelOffsetX={-20}
         labelOffsetY={0}
       />
       {/* <ProjectPlant
@@ -58,8 +58,8 @@ export default function HomePage() {
         imageHeight={264}
       /> */}
       <ProjectPlant
-        name="Tarolytics"
-        description="a tarot reading tracker and analytics tool"
+        name="Advocacy Tool"
+        description="placeholder"
         siteUrl="https://tarolytics.app"
         imageFile="Ferocactus_fordii_BlKakteen_Tafel_11-Photoroom.png"
         imageWidth={430}
@@ -94,6 +94,8 @@ export default function HomePage() {
         siteUrl="#"
         imageFile="The_Cactaceae_(Plate_XIV)_(6026505504) - 28-12-2026 19-31-26.png"
         imageWidth={265}
+        labelOffsetX={-15}
+        labelOffsetY={0}
         betweenNeighbors
       />
       {/* <ProjectPlant
@@ -128,7 +130,7 @@ export default function HomePage() {
         siteUrl="#"
         imageFile="The_Cactaceae_(Plate_IV)_(8569079602) - 28-12-2026 12-00-22.png"
         imageWidth={350}
-        labelOffsetX={0}
+        labelOffsetX={30}
         labelOffsetY={0}
       />
       {/* <ProjectPlant
