@@ -27,11 +27,19 @@
 
 .header a {
   justify-self: center;
+  color: inherit;
+  text-decoration: none;
+}
+
+.header a:not(.siteTitle) {
   padding-block: 0.4em;
   color: var(--color-brown);
   font-size: 1.15rem;
   font-style: italic;
-  text-decoration: none;
+}
+
+.header a:not(.siteTitle):is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 9px rgba(255, 196, 0, 0.45));
 }
 
 .header a[aria-current="page"] {
@@ -44,7 +52,7 @@
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .header span {
+  .siteTitle {
     grid-column: 1 / -1;
     grid-row: 1;
   }
