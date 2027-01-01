@@ -1,4 +1,5 @@
 import { useState } from "react";
+import MaskedPlant from "./MaskedPlant";
 import styles from "./css/ProjectPlant.module.css";
 
 // Measure once at load so transparent borders don't affect image or label spacing.
@@ -22,15 +23,20 @@ function fitArtwork(image: HTMLImageElement) {
     }
   }
   if (bottom === 0) return;
-  image.style.setProperty("--top-space", `${100 * top / width}%`);
-  image.style.setProperty("--bottom-space", `${100 * (height - bottom) / width}%`);
-  image.parentElement!.style.setProperty("--ratio", String(width / (bottom - top)));
+  const artwork = image.parentElement!;
+  artwork.style.setProperty("--top-space", `${100 * top / width}%`);
+  artwork.style.setProperty("--bottom-space", `${100 * (height - bottom) / width}%`);
+  artwork.parentElement!.style.setProperty("--ratio", String(width / (bottom - top)));
 }
 
-type ProjectPlantProps = {
+export type PlantTag = "project" | "writing";
+
+export type ProjectPlantProps = {
+  tag: PlantTag | readonly PlantTag[];
   name: string;
   description: string;
   siteUrl: string;
+  writingUrl?: string;
   imageFile: string;
   betweenNeighbors?: boolean;
   /** Image bounds in CSS pixels. Supply either or both to fit without stretching. */
@@ -42,16 +48,22 @@ type ProjectPlantProps = {
 };
 
 export default function ProjectPlant({
+  tag,
+  activeTag,
   name,
   description,
   siteUrl,
+  writingUrl,
   imageFile,
   betweenNeighbors,
   imageWidth,
   imageHeight,
   labelOffsetX = 0,
   labelOffsetY = 0,
-}: ProjectPlantProps) {
+}: ProjectPlantProps & { activeTag?: PlantTag }) {
+  const showWriting = activeTag === "writing" || !tag.includes("project");
+  const site = siteUrl === "#" ? undefined : siteUrl;
+  const href = showWriting ? writingUrl ?? site : site ?? writingUrl;
   const [aspectRatio, setAspectRatio] = useState<number>();
   const width = imageHeight !== undefined && aspectRatio
     ? Math.min(imageWidth ?? Infinity, imageHeight * aspectRatio)
@@ -63,11 +75,13 @@ export default function ProjectPlant({
       data-between-neighbors={betweenNeighbors || undefined}
       style={{ width: width === undefined ? undefined : `calc(${width}px * var(--plant-scale, 1))` }}
     >
-      <a className={styles.project} href={siteUrl}>
+      <div className={styles.project}>
         <div className={styles.artwork} style={{ width: width === undefined ? undefined : "100%" }}>
-          <img
-            src={`${import.meta.env.BASE_URL}plant-images/${imageFile}`}
-            alt=""
+          <MaskedPlant
+            imageFile={imageFile}
+            name={name}
+            siteUrl={site}
+            writingUrl={writingUrl}
             onLoad={({ currentTarget: image }) => {
               setAspectRatio(image.naturalWidth / image.naturalHeight);
               fitArtwork(image);
@@ -82,10 +96,10 @@ export default function ProjectPlant({
             marginTop: labelOffsetY,
           }}
         >
-          <span className={styles.name}>{name}</span>
+          <a className={styles.name} href={href}>{name}</a>
           <span className={styles.description}>{description}</span>
         </span>
-      </a>
+      </div>
     </div>
   );
 }

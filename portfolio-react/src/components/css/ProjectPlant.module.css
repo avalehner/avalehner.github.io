@@ -21,16 +21,8 @@
   width: min(100%, var(--plant-height) * var(--ratio, 1));
 }
 
-.project:is(:hover, :focus-visible) :is(.artwork, .name, .description) {
-  filter: drop-shadow(0 0 9px rgba(255, 196, 0, 0.45));
-}
-
-/* Both percentage margins are relative to the artwork width. */
-.project img {
-  width: 100%;
-  pointer-events: auto;
-  margin-top: calc(-1 * var(--top-space, 0%));
-  margin-bottom: calc(0.5rem - var(--bottom-space, 0%));
+.plant:is(:hover, :focus-within) {
+  z-index: 1;
 }
 
 .label {
@@ -44,6 +36,12 @@
   pointer-events: auto;
   text-align: center;
   text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  .label {
+    --label-room: 0px;
+  }
 }
 
 .label::before {
@@ -67,11 +65,22 @@
 } */
 
 .name {
+  text-decoration: none;
   color: var(--color-purple2);
   font-weight: bold;
   font-size: 1.1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+.name[href]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.name[href]:hover {
+  text-decoration: underline;
 }
 
 .description {
