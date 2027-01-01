@@ -1,12 +1,21 @@
+import tarolytics from "../assets/tarolytics-preview.mov";
+import recurse from "../assets/recurse-preview.mov";
+import r3f from "../assets/r3f-promo.mp4";
+import ccnyc from "../assets/ccnyc-poster.mov";
+import echotrace from "../assets/echotrace-preview.mov";
+import stepup from "../assets/stepup-preview.mov";
+import hitAdvocacy from "../assets/hitadvocacy-preview.mov";
 import { postUrl } from "./posts";
-import type { ProjectPlantProps } from "../components/ProjectPlant";
+import type { ProjectPlantProps } from "../types";
 
 export const plants: ProjectPlantProps[] = [
   {
     tag: ["project", "writing"],
     name: "Echotrace",
-    description: "audio steganography for preserving memories",
-    siteUrl: "#",
+    screenshot: echotrace,
+    videoScale: 0.8,
+    description: "what if music was a database for your memories?",
+    siteUrl: "https://echotrace.avalehner.com",
     writingUrl: postUrl("echotrace"),
     imageFile:
       "Sclerocactus_uncinatus_ssp_crassihamatus_BlKakteen_Tafel_8-Photoroom.png",
@@ -17,7 +26,8 @@ export const plants: ProjectPlantProps[] = [
   {
     tag: ["project", "writing"],
     name: "Tarolytics",
-    description: "a tarot reading tracker and analytics tool",
+    screenshot: tarolytics,
+    description: "a web app for tracking and analyzing your tarot readings",
     siteUrl: "https://tarolytics.app",
     writingUrl: postUrl("tarolytics"),
     imageFile:
@@ -29,7 +39,10 @@ export const plants: ProjectPlantProps[] = [
   {
     tag: ["project", "writing"],
     name: "R3F Workshop",
-    description: "a three.js workshop with Poimandres",
+    screenshot: r3f,
+    description: "hosting a React Three Fiber workshop with Poimandres",
+    longDescription:
+      "hosting an advanced React Three Fiber workshop with Poimandres for the first international three.js conference",
     siteUrl: "https://r3f.paris",
     writingUrl: postUrl("r3f-workshop"),
     imageFile: "The_Cactaceae_(Plate_XXII)_(7979559658).png",
@@ -40,6 +53,7 @@ export const plants: ProjectPlantProps[] = [
   {
     tag: "writing",
     name: "Recurse Center",
+    screenshot: recurse,
     description: "what I learned at Recurse Center",
     writingUrl: postUrl("recurse-center"),
     siteUrl: "https://www.recurse.com/",
@@ -51,6 +65,9 @@ export const plants: ProjectPlantProps[] = [
   {
     tag: ["project", "writing"],
     name: "Creative Coding Posters",
+    screenshot: ccnyc,
+    videoScale: 0.7,
+    videoCropY: "2.5cm",
     writingUrl: postUrl("creative-coding-posters"),
     description: "placeholder",
     siteUrl: "https://echotrace.avalehner.com/",
@@ -73,8 +90,11 @@ export const plants: ProjectPlantProps[] = [
   {
     tag: ["project", "writing"],
     name: "Advocacy Tool",
+    screenshot: hitAdvocacy,
     writingUrl: postUrl("advocacy-tool"),
-    description: "placeholder",
+    description: "A tool to connect New Yorkers with their representatives",
+    longDescription:
+      "An advocacy website to connect New Yorkers with their city and state representatives, sending automated emails in support of legislation for the FY27 budget.",
     siteUrl: "https://tarolytics.app",
     imageFile: "Ferocactus_fordii_BlKakteen_Tafel_11-Photoroom.png",
     imageWidth: 430,
@@ -163,9 +183,13 @@ export const plants: ProjectPlantProps[] = [
   },
   */
   {
-    tag: "project",
+    tag: "writing",
     name: "Product Engineering",
-    description: "AI tutoring at Step Up",
+    description: "Developed a production AI tutoring assistant",
+    longDescription:
+      "Developed a production AI tutoring assistant providing real-time instructional support for a virtual tutoring environment.",
+    screenshot: stepup,
+    writingUrl: "#",
     siteUrl: "#",
     imageFile:
       "The_Cactaceae_(Plate_IV)_(8569079602) - 28-12-2026 12-00-22.png",
