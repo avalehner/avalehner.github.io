@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400">
+  <rect width="560" height="400" fill="#f9efdf"/>
+  <g fill="#bca588">
+    <circle cx="22" cy="20" r="5"/>
+    <circle cx="40" cy="20" r="5"/>
+    <circle cx="58" cy="20" r="5"/>
+    <path d="M0 39h560v2H0z"/>
+    <rect x="146" y="14" width="268" height="12" rx="6" opacity=".45"/>
+  </g>
+  <g fill="none" stroke="#997956" stroke-width="2">
+    <rect x="232" y="142" width="96" height="72" rx="2"/>
+    <circle cx="299" cy="163" r="8"/>
+    <path d="m232 202 30-31 26 25 14-11 26 22"/>
+  </g>
+  <text x="280" y="260" text-anchor="middle" font-family="serif" font-size="23" font-style="italic" fill="#77563c">Screenshot coming soon</text>
+</svg>
