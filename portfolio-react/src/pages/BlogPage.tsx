@@ -1,3 +1,5 @@
+import PlantGallery from "../components/PlantGallery";
+
 export default function BlogPage() {
-  return null;
+  return <PlantGallery tag="writing" />;
 }
