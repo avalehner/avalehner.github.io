@@ -16,7 +16,8 @@ function measure(
   ctx.translate(1, 1);
   ctx.scale(1 / cell, 1 / cell);
   const image = plant.querySelector("img")!;
-  const rect = image.getBoundingClientRect();
+  // Measure the unscaled artwork so hover never changes the packing mask.
+  const rect = image.parentElement!.getBoundingClientRect();
   if (image.naturalWidth) {
     ctx.drawImage(
       image,
@@ -82,6 +83,7 @@ export default function BotanicalLayout({ children }: { children: ReactNode }) {
   useLayoutEffect(() => {
     const root = ref.current!;
     const viewport = root.parentElement!;
+    const mobile = window.matchMedia("(max-width: 768px)");
     let plants: HTMLElement[];
     let frame = 0;
     let generation = 0;
@@ -161,6 +163,13 @@ export default function BotanicalLayout({ children }: { children: ReactNode }) {
       root.style.height = "";
       plants = Array.from(root.children) as HTMLElement[];
       const images = Array.from(root.querySelectorAll("img"));
+      if (mobile.matches) {
+        root.style.removeProperty("--plant-scale");
+        root.style.removeProperty("--plant-width");
+        root.style.removeProperty("--plant-height");
+        images.forEach((image) => image.style.removeProperty("clip-path"));
+        return;
+      }
       await Promise.allSettled([
         ...images.map((img) => img.decode()),
         document.fonts.ready,
@@ -172,10 +181,12 @@ export default function BotanicalLayout({ children }: { children: ReactNode }) {
     }
 
     const mutations = new MutationObserver(observePlants);
+    mobile.addEventListener("change", observePlants);
     mutations.observe(root, { childList: true });
     void observePlants();
     return () => {
       generation++;
+      mobile.removeEventListener("change", observePlants);
       mutations.disconnect();
       observer.disconnect();
       cancelAnimationFrame(frame);

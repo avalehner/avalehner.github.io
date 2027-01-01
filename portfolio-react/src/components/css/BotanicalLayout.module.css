@@ -12,3 +12,11 @@
 .poster[data-packed] > * {
   position: absolute;
 }
+
+@media (max-width: 768px) {
+  .poster {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+  }
+}
