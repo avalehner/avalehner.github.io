@@ -1,14 +1,7 @@
+import type { Mask, Point } from "../types";
+
 // Positions and mask cells share a coarse grid in CSS pixels.
 export const cell = 6;
-
-export type Mask = {
-  width: number;
-  height: number;
-  cells: number[];
-  betweenNeighbors?: boolean;
-};
-
-type Point = { x: number; y: number };
 
 export function packPlants(
   masks: Mask[],
