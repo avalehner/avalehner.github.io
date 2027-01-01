@@ -3,6 +3,7 @@ import SiteFrame from "./components/SiteFrame";
 import HomePage from "./pages/HomePage";
 import ProjectsPage from "./pages/ProjectsPage";
 import BlogPage from "./pages/BlogPage";
+import PostPage from "./pages/PostPage";
 import AboutPage from "./pages/AboutPage";
 import "./App.css";
 
@@ -18,9 +19,11 @@ function subscribe(onChange: () => void) {
   return () => window.removeEventListener("hashchange", onChange);
 }
 
+const postPrefix = "#/blog/";
+
 function getActiveHash() {
   const hash = window.location.hash;
-  return pages.has(hash) ? hash : "#/";
+  return pages.has(hash) || hash.startsWith(postPrefix) ? hash : "#/";
 }
 
 export default function App() {
@@ -28,7 +31,7 @@ export default function App() {
 
   return (
     <SiteFrame activeHash={activeHash}>
-      {pages.get(activeHash)}
+      {pages.get(activeHash) ?? <PostPage slug={activeHash.slice(postPrefix.length)} />}
     </SiteFrame>
   );
 }
