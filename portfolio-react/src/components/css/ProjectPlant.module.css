@@ -1,30 +1,7 @@
 .plant {
-  --size: 28cqi;
-  width: clamp(11rem, var(--size), 24rem);
-  --available: calc(100cqi - 18px);
-  min-width: min(11rem, var(--available));
-  max-width: var(--available);
+  width: var(--plant-width);
+  max-width: calc(100cqi - 18px);
   pointer-events: none;
-}
-
-.plant:nth-child(3n + 1) {
-  --size: 22cqi;
-}
-.plant:nth-child(3n + 2) {
-  --size: 17cqi;
-}
-
-@container (20rem <= width < 26rem) {
-  .plant {
-    --available: calc(50cqi - 1.25rem);
-    width: var(--available);
-  }
-}
-
-@container (width < 20rem) {
-  .plant {
-    width: 12rem;
-  }
 }
 
 .project {
@@ -32,7 +9,6 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow: clip;
   color: var(--color-brown);
   font-family: "Linux Libertine", serif;
   text-decoration: none;
@@ -42,59 +18,29 @@
 .artwork {
   display: flex;
   flex-direction: column;
-  width: 100%;
+  width: min(100%, var(--plant-height) * var(--ratio, 1));
 }
 
-/* Vertical percentage margins use the container width. Subtract each
-   PNG's transparent bottom margin, leaving a small gap above the label. */
+.project:is(:hover, :focus-visible) :is(.artwork, .name, .description) {
+  filter: drop-shadow(0 0 9px rgba(255, 196, 0, 0.45));
+}
+
+/* Both percentage margins are relative to the artwork width. */
 .project img {
   width: 100%;
   pointer-events: auto;
-  margin-bottom: calc(0.4rem - var(--bottom-space, 0%));
-}
-
-.project img[src$="/Agave_americana00a.png"] {
-  --bottom-space: 25.31%;
-}
-
-.project img[src$="/Ferocactus_fordii_BlKakteen_Tafel_11-Photoroom.png"] {
-  --bottom-space: 4.82%;
-}
-
-.project
-  img[src$="/Ferocactus_hamatacanthus_ssp_hamatacanthus_BlKakteen_Tafel_9-Photoroom.png"] {
-  --bottom-space: 10.75%;
-}
-
-.project img[src$="/Ferocactus_viridescens_BlKakteenT177-Photoroom.png"] {
-  --bottom-space: 1.81%;
-}
-
-.project img[src$="/Firefly.png"] {
-  --bottom-space: 9.24%;
-}
-
-.project img[src$="/Opuntia11_filtered-Photoroom.png"] {
-  --bottom-space: 2.5%;
-}
-
-.project
-  img[src$="/Sclerocactus_uncinatus_ssp_crassihamatus_BlKakteen_Tafel_8-Photoroom.png"] {
-  --bottom-space: 12.48%;
-}
-
-.project img[src$="/The_Cactaceae_(Plate_XXII)_(7979559658).png"] {
-  --bottom-space: 16.25%;
-}
-
-.project img[src$="/The_Cactaceae_(Plate_XXV)_(6025953875).png"] {
-  --bottom-space: 8.23%;
+  margin-top: calc(-1 * var(--top-space, 0%));
+  margin-bottom: calc(0.5rem - var(--bottom-space, 0%));
 }
 
 .label {
+  /* Keep shifted captions inside the area measured by the packer. */
+  --label-width: 11.75rem;
+  --label-room: max(0px, 50% - var(--label-width) / 2);
+  position: relative;
   display: grid;
   gap: 0.15rem;
-  width: min(100%, 11.75rem);
+  width: min(100%, var(--label-width));
   pointer-events: auto;
   text-align: center;
   text-wrap: balance;
