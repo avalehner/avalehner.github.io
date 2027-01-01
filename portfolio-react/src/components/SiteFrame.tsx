@@ -67,23 +67,22 @@ export default function SiteFrame({ activeHash, children }: SiteFrameProps) {
             home
           </a>
           <a
-            href="#/projects"
-            aria-current={activeHash === "#/projects" ? "page" : undefined}
-          >
-            projects
-          </a>
-          <a className={styles.siteTitle} href="#/">AVA LEHNER</a>
-          <a
-            href="#/blog"
-            aria-current={activeHash === "#/blog" ? "page" : undefined}
-          >
-            writing
-          </a>
-          <a
             href="#/about"
             aria-current={activeHash === "#/about" ? "page" : undefined}
           >
             about
+          </a>
+          <a className={styles.siteTitle} href="#/">
+            AVA LEHNER
+          </a>
+          <a href="https://drive.google.com/file/d/1OaRJcj8NNyL3DOy6YKQj-BNAZ58AsvUK/view?usp=sharing">
+            resume
+          </a>
+          <a
+            href="https://github.com/avalehner"
+            aria-current={activeHash === "#/projects" ? "page" : undefined}
+          >
+            github
           </a>
         </nav>
       </header>
