@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef, type ReactNode } from "react";
-import { cell, packPlants, type Mask } from "../utils/plantPacking";
+import { cell, packPlants } from "../utils/plantPacking";
+import type { Mask } from "../types";
 import styles from "./css/BotanicalLayout.module.css";
 
 function measure(
@@ -162,7 +163,7 @@ export default function BotanicalLayout({ children }: { children: ReactNode }) {
       root.removeAttribute("data-packed");
       root.style.height = "";
       plants = Array.from(root.children) as HTMLElement[];
-      const images = Array.from(root.querySelectorAll("img"));
+      const images = Array.from(root.querySelectorAll<HTMLImageElement>("img[data-artwork]"));
       if (mobile.matches) {
         root.style.removeProperty("--plant-scale");
         root.style.removeProperty("--plant-width");

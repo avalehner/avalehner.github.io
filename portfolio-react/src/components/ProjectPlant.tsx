@@ -1,5 +1,6 @@
 import { useState } from "react";
-import MaskedPlant from "./MaskedPlant";
+import type { ProjectPlantProps, PlantTag } from "../types";
+import SpecimenCard from "./SpecimenCard";
 import styles from "./css/ProjectPlant.module.css";
 
 // Measure once at load so transparent borders don't affect image or label spacing.
@@ -26,35 +27,21 @@ function fitArtwork(image: HTMLImageElement) {
   const artwork = image.parentElement!;
   artwork.style.setProperty("--top-space", `${100 * top / width}%`);
   artwork.style.setProperty("--bottom-space", `${100 * (height - bottom) / width}%`);
-  artwork.parentElement!.style.setProperty("--ratio", String(width / (bottom - top)));
+  artwork.closest<HTMLElement>('[data-plant-artwork]')!.style.setProperty("--ratio", String(width / (bottom - top)));
 }
-
-export type PlantTag = "project" | "writing";
-
-export type ProjectPlantProps = {
-  tag: PlantTag | readonly PlantTag[];
-  name: string;
-  description: string;
-  siteUrl: string;
-  writingUrl?: string;
-  imageFile: string;
-  betweenNeighbors?: boolean;
-  /** Image bounds in CSS pixels. Supply either or both to fit without stretching. */
-  imageWidth?: number;
-  imageHeight?: number;
-  /** Label offsets in pixels. Positive values move right and down. */
-  labelOffsetX?: number;
-  labelOffsetY?: number;
-};
 
 export default function ProjectPlant({
   tag,
   activeTag,
   name,
   description,
+  longDescription,
   siteUrl,
   writingUrl,
   imageFile,
+  screenshot,
+  videoCropY,
+  videoScale,
   betweenNeighbors,
   imageWidth,
   imageHeight,
@@ -76,17 +63,27 @@ export default function ProjectPlant({
       style={{ width: width === undefined ? undefined : `calc(${width}px * var(--plant-scale, 1))` }}
     >
       <div className={styles.project}>
-        <div className={styles.artwork} style={{ width: width === undefined ? undefined : "100%" }}>
-          <MaskedPlant
-            imageFile={imageFile}
+        <div data-plant-artwork className={styles.artwork} style={{ width: width === undefined ? undefined : "100%" }}>
+          <SpecimenCard
             name={name}
-            siteUrl={site}
+            description={description}
+            longDescription={longDescription}
+            siteUrl={siteUrl}
             writingUrl={writingUrl}
-            onLoad={({ currentTarget: image }) => {
-              setAspectRatio(image.naturalWidth / image.naturalHeight);
-              fitArtwork(image);
-            }}
-          />
+            screenshot={screenshot}
+            videoCropY={videoCropY}
+            videoScale={videoScale}
+          >
+            <img
+              data-artwork
+              src={`${import.meta.env.BASE_URL}plant-images/${imageFile}`}
+              alt=""
+              onLoad={({ currentTarget: image }) => {
+                setAspectRatio(image.naturalWidth / image.naturalHeight);
+                fitArtwork(image);
+              }}
+            />
+          </SpecimenCard>
         </div>
         <span
           data-reserve

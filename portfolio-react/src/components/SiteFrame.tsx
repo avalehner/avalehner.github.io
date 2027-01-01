@@ -1,13 +1,9 @@
 import Listening from "./Listening";
-import { useEffect, useState, type ReactNode } from "react";
+import type { SiteFrameProps } from "../types";
+import { useEffect, useState } from "react";
 import { getBrooklynWeather } from "./brooklynWeather";
 import { formatDeployment, getLastDeployment } from "./pagesDeployment";
 import styles from "./css/SiteFrame.module.css";
-
-type SiteFrameProps = {
-  activeHash: string;
-  children: ReactNode;
-};
 
 const brooklynClock = new Intl.DateTimeFormat("en-US", {
   timeZone: "America/New_York",

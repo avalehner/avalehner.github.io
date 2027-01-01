@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
+import type { Track } from "../types";
 import { endpoint } from "../spotify.json";
-
-type Track = { id: string; title: string; artist: string };
 
 export default function Listening() {
   const [track, setTrack] = useState<Track | null | undefined>();
